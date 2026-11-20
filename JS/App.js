@@ -1,0 +1,56 @@
+function getStyleProperty(r, property){
+    var rs= getComputedStyle(r);
+    return rs.getPropertyValue(property);
+}
+
+function setStyleProperty(r, property, value){
+    r.style.setProperty(property, value);
+}
+
+function addItemSpace(){
+    let container = document.getElementById("main-container");
+    let itemSpace = document.createElement("div");
+    let itemHover = document.createElement("div");
+    itemHover.classList.add("item-space-hover");
+    itemSpace.classList.add("item-space");
+
+    container.appendChild(itemSpace);
+    itemSpace.appendChild(itemHover);
+}
+
+function clearItemSpaces(){
+    let container = document.getElementById("main-container");
+    while(container.firstChild){
+        container.removeChild(container.firstChild);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let r = document.querySelector(":root");
+
+    let rowsSelector = document.getElementById("row-select");
+    let colsSelector = document.getElementById("col-select");
+    let generateButton = document.getElementById("generate-button");
+
+    generateButton.addEventListener("click", function(event) {
+        event.preventDefault(); // Prevent form submission
+
+        clearItemSpaces();
+
+        let rows = parseInt(rowsSelector.value);
+        let cols = parseInt(colsSelector.value);
+
+        let numItems = rows * cols;
+        
+        setStyleProperty(r, "--num-rows", rows);
+        setStyleProperty(r, "--num-cols", cols);
+        for(let i = 0; i < numItems; i++) {
+            addItemSpace();
+        }
+
+        console.log("Rows: " + rows + ", Columns: " + cols);
+    })
+
+
+})
