@@ -25,6 +25,28 @@ function clearItemSpaces(){
     }
 }
 
+function addItem(itemName){
+    let container = document.getElementById("item-list-container");
+    let item = document.createElement("div");
+    item.classList.add("item");
+
+    let itemText = document.createElement("p");
+    itemText.textContent = itemName;
+
+    container.appendChild(item);
+    item.appendChild(itemText);
+}
+
+function openAddItemCtxMenu(){
+    let ctxMenu = document.getElementById("add-item-ctx-menu");
+    ctxMenu.style.display = "flex";
+}
+
+function closeAddItemCtxMen(){
+    let ctxMenu = document.getElementById("add-item-ctx-menu");
+    ctxMenu.style.display = "none";
+}
+
 document.addEventListener("DOMContentLoaded", function() {
 
     let r = document.querySelector(":root");
@@ -32,6 +54,10 @@ document.addEventListener("DOMContentLoaded", function() {
     let rowsSelector = document.getElementById("row-select");
     let colsSelector = document.getElementById("col-select");
     let generateButton = document.getElementById("generate-button");
+
+    let openAddItemCtxMenuButton = document.getElementById("add-item-button");
+    let addItemButton = document.getElementById("add-item-ctx-menu-button");
+    let removeItemButton = document.getElementById("remove-item-button");
 
     generateButton.addEventListener("click", function(event) {
         event.preventDefault(); // Prevent form submission
@@ -52,5 +78,16 @@ document.addEventListener("DOMContentLoaded", function() {
         console.log("Rows: " + rows + ", Columns: " + cols);
     })
 
+    openAddItemCtxMenuButton.addEventListener("click", function() {
+        openAddItemCtxMenu();
+    })
+
+    addItemButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        let itemNameInput = document.getElementById("item-name");
+        let itemName = itemNameInput.value.trim();
+        addItem(itemName);
+        closeAddItemCtxMen();
+    })
 
 })

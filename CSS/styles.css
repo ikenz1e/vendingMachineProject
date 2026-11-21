@@ -1,6 +1,6 @@
 :root{
-    --item-height: 25px;
-    --item-width: 25px;
+    --item-height: 30px;
+    --item-width: 30px;
     --container-padding: 20px;
     --num-rows: 6;
     --num-cols: 3;
@@ -50,6 +50,15 @@ body{
     display: block;
 }
 
+#item-list-controls{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px 10px;
+    width: 100%;
+    background: purple;
+}
+
 #controls-container{
     position: absolute;
     top: 20px;
@@ -63,9 +72,71 @@ body{
 }
 
 #items{
-    height: var(--container-height);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    height: 60%;
     padding: 20px;
     width: 200px;
     background: orange;
     border-radius: 5px;
+}
+
+.item{
+    background: lightgray;
+    border: 1px solid black;
+    height: var(--item-height);
+    width: var(--item-width);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#item-list-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 5px;
+    height: 100%;
+    width: 90%;
+    background: lightblue;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 5px 0px;
+}
+#item-list-container::-webkit-scrollbar {
+    width: 8px;
+    height: 100%;
+}
+#item-list-container::-webkit-scrollbar-track {
+    display: none;
+}
+#item-list-container::-webkit-scrollbar-thumb {
+    width: 8px;
+    background: blue;
+    border-radius: 10px;
+}
+
+#add-item-ctx-menu{
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    height: 250px;
+    border-radius: 8px;
+    background: tan;
+}
+
+#add-item-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
