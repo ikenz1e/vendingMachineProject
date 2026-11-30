@@ -28,6 +28,7 @@ function clearItemSpaces(){
 function addItem(itemName){
     let container = document.getElementById("item-list-container");
     let item = document.createElement("div");
+    item.addEventListener("click", handleClickItem);
     item.classList.add("item");
 
     let itemText = document.createElement("p");
@@ -45,6 +46,11 @@ function openAddItemCtxMenu(){
 function closeAddItemCtxMen(){
     let ctxMenu = document.getElementById("add-item-ctx-menu");
     ctxMenu.style.display = "none";
+}
+
+function handleClickItem(){
+    let itemElementText = this.firstChild.innerHTML;
+    console.log(itemElementText);
 }
 
 document.addEventListener("DOMContentLoaded", function() {
