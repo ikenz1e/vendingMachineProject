@@ -38,16 +38,12 @@ body{
     border: 1px solid black;
     height: var(--item-height);
     width: var(--item-width);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
-.item-space-hover{
-    display: none;
-    background: rgba(255, 255, 255, 0.7);
-    /* background:blue; */
-    height: var(--item-height);
-    width: var(--item-width);
-}
-.item-space:hover .item-space-hover{
-    display: block;
+.item-space:hover{
+    cursor: pointer;
 }
 
 #item-list-controls{
@@ -94,6 +90,9 @@ body{
     align-items: center;
     flex-wrap: wrap;
 }
+.item:hover{
+    cursor: pointer;
+}
 
 #item-list-container{
     display: flex;
@@ -139,4 +138,11 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+#remove-item-text{
+    font-size: 24px;
+    font-weight: bold;
+    color: red;
+    display: none;
 }

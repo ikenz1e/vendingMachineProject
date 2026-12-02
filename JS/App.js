@@ -10,12 +10,13 @@ function setStyleProperty(r, property, value){
 function addItemSpace(){
     let container = document.getElementById("main-container");
     let itemSpace = document.createElement("div");
-    let itemHover = document.createElement("div");
-    itemHover.classList.add("item-space-hover");
-    itemSpace.classList.add("item-space");
+    let itemNameSpace = document.createElement("p");
 
+    itemSpace.classList.add("item-space");
+    itemSpace.addEventListener("click", handleClickItemSpace);
+
+    itemSpace.appendChild(itemNameSpace);
     container.appendChild(itemSpace);
-    itemSpace.appendChild(itemHover);
 }
 
 function clearItemSpaces(){
@@ -30,6 +31,15 @@ function addItem(itemName){
     let item = document.createElement("div");
     item.addEventListener("click", handleClickItem);
     item.classList.add("item");
+    
+    const uniqueId = () => {
+        const dateString = Date.now().toString(36);
+        const randomString = Math.random().toString(36).substring(2);
+        return dateString + randomString;
+    }
+
+    item.id = uniqueId();
+
 
     let itemText = document.createElement("p");
     itemText.textContent = itemName;
@@ -48,14 +58,41 @@ function closeAddItemCtxMen(){
     ctxMenu.style.display = "none";
 }
 
-function handleClickItem(){
-    let itemElementText = this.firstChild.innerHTML;
-    console.log(itemElementText);
+function handleRemoveItemBtnClick(){
+    removing = !removing;
+    if(removing){
+        document.getElementById("remove-item-text").style.display = "block";
+    }else{
+        document.getElementById("remove-item-text").style.display = "none";
+    }
 }
+
+function handleClickItem(){
+    if(!removing){
+        let itemElementText = this.firstChild.innerHTML;
+        console.log(itemElementText);
+        currentItem = itemElementText;
+    }else{
+        if (currentItem === this.firstChild.innerHTML) {
+            currentItem = "";
+        }
+        this.remove();
+    }
+
+}
+
+function handleClickItemSpace(){
+    let itemNameSpace = this.firstChild;
+    itemNameSpace.innerHTML = currentItem;
+}
+
+let removing = false;
 
 document.addEventListener("DOMContentLoaded", function() {
 
     let r = document.querySelector(":root");
+
+    let currentItem = "";
 
     let rowsSelector = document.getElementById("row-select");
     let colsSelector = document.getElementById("col-select");
@@ -64,6 +101,8 @@ document.addEventListener("DOMContentLoaded", function() {
     let openAddItemCtxMenuButton = document.getElementById("add-item-button");
     let addItemButton = document.getElementById("add-item-ctx-menu-button");
     let removeItemButton = document.getElementById("remove-item-button");
+
+    removeItemButton.addEventListener("click", handleRemoveItemBtnClick);
 
     generateButton.addEventListener("click", function(event) {
         event.preventDefault(); // Prevent form submission
