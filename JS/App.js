@@ -7,7 +7,7 @@ function setStyleProperty(r, property, value){
     r.style.setProperty(property, value);
 }
 
-function addItemSpace(){
+function addItemSpace(number){
     let container = document.getElementById("main-container");
     let itemSpace = document.createElement("div");
     let itemNameSpace = document.createElement("p");
@@ -17,6 +17,9 @@ function addItemSpace(){
 
     itemSpace.appendChild(itemNameSpace);
     container.appendChild(itemSpace);
+
+    itemSpace.id="item-space-" + number;
+    console.log(itemSpace.id.substring(11));
 }
 
 function clearItemSpaces(){
@@ -46,6 +49,7 @@ function addItem(itemName){
 
     container.appendChild(item);
     item.appendChild(itemText);
+    items.push(itemName);
 }
 
 function openAddItemCtxMenu(){
@@ -76,6 +80,12 @@ function handleClickItem(){
         if (currentItem === this.firstChild.innerHTML) {
             currentItem = "";
         }
+        for (let i = 0; i < items.length; i++) {
+            if (items[i] === this.firstChild.innerHTML) {
+                items[i] = null;
+                break;
+            }
+        }
         this.remove();
     }
 
@@ -84,15 +94,21 @@ function handleClickItem(){
 function handleClickItemSpace(){
     let itemNameSpace = this.firstChild;
     itemNameSpace.innerHTML = currentItem;
+    machineItems[this.id.substring(11)]
+    console.log(this.id);
 }
 
 let removing = false;
+let currentItem = "";
+
+let GLOBAL_rows = 0;
+let GLOBAL_cols = 0;
+let items = [];
+let machineItems = []
 
 document.addEventListener("DOMContentLoaded", function() {
 
     let r = document.querySelector(":root");
-
-    let currentItem = "";
 
     let rowsSelector = document.getElementById("row-select");
     let colsSelector = document.getElementById("col-select");
@@ -111,16 +127,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
         let rows = parseInt(rowsSelector.value);
         let cols = parseInt(colsSelector.value);
-
-        let numItems = rows * cols;
         
+        GLOBAL_rows = rows;
+        GLOBAL_cols = cols;
+        
+        let numItems = rows * cols;
+        machineItems.length = numItems;
         setStyleProperty(r, "--num-rows", rows);
         setStyleProperty(r, "--num-cols", cols);
         for(let i = 0; i < numItems; i++) {
-            addItemSpace();
+            addItemSpace(i);
         }
-
-        console.log("Rows: " + rows + ", Columns: " + cols);
     })
 
     openAddItemCtxMenuButton.addEventListener("click", function() {
